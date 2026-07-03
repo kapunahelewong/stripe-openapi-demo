@@ -149,7 +149,7 @@ export type SchemaNode =
   | { kind: "array"; description?: string; items: SchemaNode }
   | { kind: "union"; description?: string; unionType: "anyOf" | "oneOf"; variants: SchemaNode[] }
   | { kind: "primitive"; description?: string; type: string; format?: string; enumValues?: string[] }
-  | { kind: "ref-limit"; refName: string };
+  | { kind: "ref-limit"; description?: string; refName: string };
 
 const MAX_REF_DEPTH = 2;
 const MAX_PROPERTIES = 30;
