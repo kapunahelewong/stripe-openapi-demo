@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# downloaded openapi spec (fetched by scripts/fetch-spec.mjs)
+/data/spec.json

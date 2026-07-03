@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "fetch-spec": "node scripts/fetch-spec.mjs",
+    "predev": "npm run fetch-spec",
+    "prebuild": "npm run fetch-spec",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
