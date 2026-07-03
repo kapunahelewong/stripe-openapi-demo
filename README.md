@@ -19,7 +19,7 @@ This project exists as a portfolio piece to demonstrate parsing and rendering a 
 - Flattens each path's HTTP methods into normalized `Endpoint` objects (method, path, summary, parameters, request schema, response schema).
 - `resolveSchema()` resolves Stripe's `$ref` chains into a plain tree for rendering. Stripe's schemas reference each other constantly (a Customer links to a Card, which links back to a Customer, and so on), so recursion depth is capped to keep the build from hanging on circular references.
 
-[`lib/markdown.ts`](lib/markdown.ts) handles a quirk in Stripe's spec: operation-level descriptions are real HTML, but individual field and parameter descriptions use a small hand-written markdown subset (`` `code` `` spans and `[text](url)` links). This module converts that subset to safe HTML.
+[`lib/markdown.ts`](lib/markdown.ts) handles a quirk in Stripe's spec: operation-level descriptions are real HTML, but individual field and parameter descriptions use a small hand-written markdown subset (`` `code` `` spans and `[text](url)` links). This module converts that subset to plain HTML.
 
 ### 3. Rendering the pages
 
@@ -58,11 +58,3 @@ npm run build
 ```
 
 The output goes to `out/`.
-
-## Deploying to GitHub Pages
-
-1. Push this repository to GitHub.
-2. In the repository settings, under Pages, set the source to "GitHub Actions."
-3. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds and deploys automatically.
-
-If the repository is a project site (anything other than `<username>.github.io`), the site will be served from `https://<username>.github.io/<repo-name>/`. The `basePath` in `next.config.ts` handles this automatically during CI builds.
